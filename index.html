@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>You're invited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="paper">
+
+    <header class="hero">
+      <svg class="spray spray-top" id="sprayTop" viewBox="0 0 640 300" aria-hidden="true"></svg>
+      <p class="label" id="intro"></p>
+      <h1 class="names">
+        <span id="p1"></span>
+        <span class="amp">&amp;</span>
+        <span id="p2"></span>
+      </h1>
+      <p class="request" id="request"></p>
+      <p class="guest" id="guestLine" hidden></p>
+    </header>
+
+    <section class="details" aria-label="Wedding details">
+      <div class="detail">
+        <h2 class="label">When</h2>
+        <p class="big" id="date"></p>
+        <p id="time"></p>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="detail">
+        <h2 class="label">Where</h2>
+        <p class="big" id="venue"></p>
+        <p id="address"></p>
+        <p><a id="map" hidden target="_blank" rel="noopener">View map</a></p>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="detail">
+        <h2 class="label">What</h2>
+        <p class="big" id="after"></p>
+        <p id="afterNote"></p>
+      </div>
+    </section>
+
+    <section class="getting-there" id="parkingBlock" hidden>
+      <h2 class="label">Getting there</h2>
+      <p id="parking"></p>
+    </section>
+
+    <svg class="sprig-divider" id="sprigMid" viewBox="0 0 320 70" aria-hidden="true"></svg>
+
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+      <h2 class="title" id="rsvpTitle">Kindly reply</h2>
+      <p class="sub" id="rsvpBy"></p>
+
+      <p class="state" id="stateLoading">Finding your invitation&hellip;</p>
+      <p class="state" id="stateNoLink" hidden>To reply, please open the personal link in your invitation email.</p>
+      <p class="state" id="stateError" hidden></p>
+
+      <form id="form" hidden novalidate>
+        <div class="people" id="people" hidden></div>
+
+        <fieldset class="choices" id="choices">
+          <legend class="visually-hidden">Will you attend?</legend>
+          <label class="choice">
+            <input type="radio" name="attending" value="yes">
+            <span><strong>Joyfully accept</strong><em>We'll be there</em></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="attending" value="no">
+            <span><strong>Regretfully decline</strong><em>Celebrating from afar</em></span>
+          </label>
+        </fieldset>
+
+        <div class="field" id="kidsField" hidden>
+          <label for="kids">Children coming with you</label>
+          <select id="kids" name="kids"></select>
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes <span class="optional">optional</span></label>
+          <textarea id="notes" name="notes" rows="4" maxlength="1000"
+            placeholder="Dietary needs, a song request, or a few words for us"></textarea>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="send" id="send">Send reply</button>
+      </form>
+
+      <div class="thanks" id="thanks" hidden>
+        <p class="thanks-title" id="thanksTitle"></p>
+        <p id="thanksBody"></p>
+        <button type="button" class="link" id="change">Change my reply</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <svg class="spray spray-foot" id="sprayFoot" viewBox="0 0 640 220" aria-hidden="true"></svg>
+      <p class="foot-line" id="footer"></p>
+      <p class="monogram" id="monogram"></p>
+    </footer>
+  </main>
+
+  <p class="preview-note" id="previewNote" hidden>Preview with a sample guest. Replies are not saved.</p>
+
+  <script src="config.js"></script>
+  <script src="flowers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
