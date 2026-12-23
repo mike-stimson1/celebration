@@ -21,15 +21,16 @@ window.WEDDING = {
   afterNote: 'Low-key and easy. No sit-down meal, no formalities.',
   parking: 'Please leave the space at the house free. Come by Uber, or park on a nearby street and walk a minute or so.',
 
-  // Photos. Swap the files in the photos folder, or list your own here. The first and third also sit
-  // beside "The day" and "Getting there". Captions are optional.
+  // Paintings. dayArt sits beside "The day", mapArt beside "Getting there", and photos fill the gallery.
+  // Captions are optional. The paintings are made from the originals with tools/watercolour.py.
+  dayArt: 'photos/art-backyard.webp',
+  mapArt: 'photos/art-map.webp',
   photosTitle: 'A few favourites.',
   photos: [
-    { src: 'photos/photo-1.webp', caption: '' },
-    { src: 'photos/photo-2.webp', caption: '' },
-    { src: 'photos/photo-3.webp', caption: '' },
-    { src: 'photos/photo-4.jpg', caption: '' },
-    { src: 'photos/photo-5.jpg', caption: '' }
+    { src: 'photos/art-together.webp', caption: '' },
+    { src: 'photos/art-samantha.webp', caption: '' },
+    { src: 'photos/art-silly.webp', caption: '' },
+    { src: 'photos/art-walking.webp', caption: '' }
   ],
 
   rsvpBy: '',

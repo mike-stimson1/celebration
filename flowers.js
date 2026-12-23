@@ -35,13 +35,13 @@
     function bloom(x, y) {
       var roll = rand();
       if (roll < 0.14) {
-        bloomLayer.appendChild(el('circle', { cx: fix(x), cy: fix(y), r: fix((1.2 + rand() * 0.8) * scale), fill: BUD }));
+        bloomLayer.appendChild(el('circle', { cx: fix(x), cy: fix(y), r: fix((1.2 + rand() * 0.8) * scale), fill: BUD, 'class': 'bloom' }));
         return;
       }
       var size = (3.1 + rand() * 2.9) * scale;
       var petals = 5;
       var turn = rand() * Math.PI;
-      var flower = el('g', { fill: PETAL, stroke: PETAL_EDGE, 'stroke-width': 0.5 });
+      var flower = el('g', { fill: PETAL, stroke: PETAL_EDGE, 'stroke-width': 0.5, 'class': 'bloom' });
       for (var i = 0; i < petals; i++) {
         var a = turn + i * (Math.PI * 2 / petals);
         flower.appendChild(el('circle', {
@@ -92,6 +92,16 @@
     options.stems.forEach(function (stem) {
       branch(stem.x, stem.y, stem.angle * Math.PI / 180, stem.length, options.depth || 3, 1.1 * scale);
     });
+    // Timings for the sketch-in: stems run outward from the base, then blossoms open the same way.
+    var stems = stemLayer.childNodes, blooms = bloomLayer.childNodes, i;
+    for (i = 0; i < stems.length; i++) {
+      stems[i].setAttribute('pathLength', '1');
+      stems[i].style.setProperty('--d', fix(i / stems.length * 1300) + 'ms');
+    }
+    for (i = 0; i < blooms.length; i++) {
+      blooms[i].style.setProperty('--d', fix(700 + i / blooms.length * 1500) + 'ms');
+    }
+    svg.classList.add('sketch');
     svg.appendChild(stemLayer);
     svg.appendChild(bloomLayer);
   }

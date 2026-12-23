@@ -201,7 +201,18 @@ main { padding: 54px 28px 28px; }
 .counter::before { content: ''; display: inline-block; width: 26px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--sage); }
 
 .headline { font-size: clamp(42px, 6.4vw, 74px); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
-.headline em { font-weight: 300; color: var(--sage-deep); }
+.headline em { position: relative; z-index: 0; font-weight: 300; color: var(--sage-deep); }
+/* A watercolour brush stroke wipes in behind the last word of each heading. */
+.headline em::before {
+  content: ''; position: absolute; z-index: -1;
+  left: -0.14em; right: -0.1em; top: 52%; bottom: 4%;
+  background: linear-gradient(90deg, rgba(155, 171, 143, 0.5), rgba(185, 199, 168, 0.34) 60%, rgba(155, 171, 143, 0.42));
+  border-radius: 46% 54% 62% 38% / 58% 44% 56% 42%;
+  transform: rotate(-1.4deg);
+  filter: url(#brushEdge);
+}
+.js .headline.reveal em::before { clip-path: inset(-20% 100% -20% -5%); transition: clip-path 0.75s cubic-bezier(0.5, 0, 0.3, 1) 0.55s; }
+.js .headline.reveal.in em::before { clip-path: inset(-20% -5% -20% -5%); }
 .lede { margin-top: 20px; max-width: 30em; font-size: 22px; color: var(--ink-soft); }
 .hint { margin-top: 26px; font-family: var(--sans); font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-soft); }
 
@@ -211,6 +222,10 @@ main { padding: 54px 28px 28px; }
 /* Hero */
 .hero { padding-top: 60px; }
 .spray { display: block; width: 100%; margin: 0 auto; }
+.js .sketch path { stroke-dasharray: 1 2; stroke-dashoffset: 1.03; }
+.js .sketch .bloom { opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center; }
+.js .sketch.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease var(--d, 0ms); }
+.js .sketch.drawn .bloom { opacity: 1; transform: none; transition: opacity 0.5s ease var(--d, 0ms), transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d, 0ms); }
 .spray-top { max-width: 480px; margin-bottom: 22px; }
 .names {
   margin: 16px 0 18px;
@@ -242,6 +257,24 @@ main { padding: 54px 28px 28px; }
   border-radius: 999px 999px 10px 10px;
   box-shadow: 0 0 0 8px var(--paper-light), 0 0 0 9px rgba(127, 146, 116, 0.4), 0 22px 36px rgba(70, 87, 63, 0.22);
 }
+
+/* Paintings that draw themselves (draw.js) */
+.ink-host { position: relative; }
+.js img.ink { opacity: 0; }
+.js img.ink.drawn { opacity: 1; transition: opacity 0.35s ease; }
+.ink-canvas { position: absolute; pointer-events: none; }
+
+.mapart { display: block; flex: 0 1 58%; max-width: 680px; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.9s ease; }
+.mapart img { display: block; width: 100%; aspect-ratio: 1400 / 915; border-radius: 8px; mix-blend-mode: multiply; }
+.mapart img, .mapart .ink-canvas {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+#getting-there .split-text { flex: 1 1 40%; }
+.mapart:hover img { transform: scale(1.02); }
+.mapart img { transition: transform 0.4s ease, opacity 0.35s ease; }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
 .card {
@@ -424,7 +457,8 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid var(--sage-dee
 
 @media (max-width: 900px) {
   .split, .split.flip { flex-direction: column; text-align: center; gap: 40px; }
-  .split.flip .arch { order: 2; }
+  .split.flip .arch, .split.flip .mapart { order: 2; }
+  .mapart { flex: none; width: min(100%, 520px); }
   .split .lede { margin-left: auto; margin-right: auto; }
   .arch { flex: none; width: min(70%, 320px); }
   .actions { justify-content: center; }
@@ -454,4 +488,7 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid var(--sage-dee
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js .sketch path { stroke-dashoffset: 0; }
+  .js .sketch .bloom { opacity: 1; transform: none; }
+  .js .headline.reveal em::before { clip-path: none; }
 }

@@ -76,7 +76,7 @@
           </div>
         </div>
       </div>
-      <figure class="arch reveal"><img id="dayPhoto" alt="" loading="lazy"></figure>
+      <figure class="arch reveal"><img id="dayPhoto" alt=""></figure>
     </section>
 
     <section class="panel" id="photos" data-title="Photos" hidden>
@@ -86,7 +86,7 @@
     </section>
 
     <section class="panel split flip" id="getting-there" data-title="Getting there">
-      <figure class="arch reveal"><img id="therePhoto" alt="" loading="lazy"></figure>
+      <a class="mapart reveal" id="mapArt" target="_blank" rel="noopener" aria-label="Open the map"><img id="therePhoto" alt="Painted map of the streets around 38B Koonga Avenue"></a>
       <div class="split-text">
         <h2 class="headline reveal">Getting <em>there.</em></h2>
         <p class="lede reveal" id="parking"></p>
@@ -159,10 +159,18 @@
     <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
   </div>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="brushEdge" x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.3" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="9"/>
+    </filter>
+  </svg>
+
   <p class="preview-note" id="previewNote" hidden>Preview with a sample guest. Replies are not saved.</p>
 
   <script src="config.js"></script>
   <script src="flowers.js"></script>
+  <script src="draw.js"></script>
   <script src="app.js"></script>
   <script src="extras.js"></script>
 </body>

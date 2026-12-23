@@ -16,6 +16,8 @@
     setTimeout(function () {
       cover.classList.add('leaving');
       document.body.classList.remove('sealed');
+      var top = $('sprayTop');
+      if (top) top.classList.add('drawn');
       setTimeout(function () { cover.hidden = true; }, calm ? 0 : 800);
     }, wait);
   }
@@ -86,8 +88,9 @@
   }
 
   function buildPhotos() {
-    setSide('dayPhoto', photos[0]);
-    setSide('therePhoto', photos[2] || photos[1] || photos[0]);
+    setSide('dayPhoto', cfg.dayArt);
+    setSide('therePhoto', cfg.mapArt);
+    if (cfg.mapUrl) $('mapArt').href = cfg.mapUrl;
     if (!photos.length) return;
     $('photos').hidden = false;
     headline($('photosTitle'), cfg.photosTitle || 'A few favourites.');
@@ -101,19 +104,38 @@
       var img = document.createElement('img');
       img.src = photo.src;
       img.alt = photo.caption || '';
-      img.loading = 'lazy';
       var caption = document.createElement('span');
       caption.textContent = photo.caption || '';
       frame.appendChild(img);
       frame.appendChild(caption);
       frame.addEventListener('click', function () { openPhoto(index); });
       $('gallery').appendChild(frame);
+      window.inkDraw(img);
     });
   }
 
-  function setSide(id, photo) {
+  function setSide(id, src) {
     var img = $(id);
-    if (photo) img.src = photo.src; else img.parentNode.hidden = true;
+    if (!src) { img.parentNode.hidden = true; return; }
+    img.src = src;
+    window.inkDraw(img);
+  }
+
+  // The flower sprays sketch themselves in: stems first, then the blossoms open.
+  function drawSprays() {
+    var sprays = [].slice.call(document.querySelectorAll('svg.sketch'));
+    if (!('IntersectionObserver' in window)) { sprays.forEach(function (s) { s.classList.add('drawn'); }); return; }
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('drawn');
+        seen.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+    sprays.forEach(function (spray) {
+      if (spray.id === 'sprayTop') return;          // waits for the envelope
+      seen.observe(spray);
+    });
   }
 
   function openPhoto(index) {
@@ -202,6 +224,7 @@
   };
 
   buildPhotos();
+  drawSprays();
   numberPanels();
   watchScroll();
 })();
