@@ -124,6 +124,10 @@
       { x: 160, y: 40, angle: -90, length: 12 }
     ]
   });
+  drawSpray(document.getElementById('coverSpray'), {
+    seed: 77, depth: 3,
+    stems: fanStems(320, 298, -158, -22, 9, 118, pick)
+  });
   drawSpray(document.getElementById('sprayFoot'), {
     seed: 23, depth: 3, scale: 0.9,
     stems: fanStems(320, 216, -150, -30, 6, 84, pick)

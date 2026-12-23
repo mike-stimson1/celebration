@@ -18,12 +18,16 @@
   text('after', cfg.after);
   text('afterNote', cfg.afterNote);
   text('parking', cfg.parking);
-  $('parkingBlock').hidden = !cfg.parking;
-  text('rsvpBy', cfg.rsvpBy ? 'By ' + cfg.rsvpBy : '');
+    text('rsvpBy', cfg.rsvpBy ? 'By ' + cfg.rsvpBy : '');
   text('footer', cfg.footer);
   text('monogram', initial(cfg.partnerOne) + ' \u00B7 ' + initial(cfg.partnerTwo));
   document.title = (cfg.partnerOne || '') + ' & ' + (cfg.partnerTwo || '') + ' \u2014 You\u2019re invited';
-  if (cfg.mapUrl) { $('map').href = cfg.mapUrl; $('map').hidden = false; }
+  if (cfg.mapUrl) { $('map').href = cfg.mapUrl; $('mapButton').href = cfg.mapUrl; }
+  text('heroDate', [cfg.date, String(cfg.time || '').replace(/ /g, '\u00A0')].filter(Boolean).join('  \u00B7  '));
+  text('coverNames', (cfg.partnerOne || '') + ' & ' + (cfg.partnerTwo || ''));
+  text('coverDate', cfg.date);
+  text('seal', initial(cfg.partnerOne) + '&' + initial(cfg.partnerTwo));
+  text('barMark', initial(cfg.partnerOne) + ' & ' + initial(cfg.partnerTwo));
 
   function initial(name) { return (name || '').trim().charAt(0); }
 
@@ -93,6 +97,7 @@
   function fillForm() {
     $('guestLine').textContent = 'Dear ' + guest.name + ',';
     $('guestLine').hidden = false;
+    text('coverTo', 'For ' + guest.name);
 
     var household = guest.people.length > 1;
     $('choices').hidden = household;
@@ -195,6 +200,7 @@
       guest.kids = reply.kids;
       guest.notes = reply.notes;
       showThanks();
+      if (given.indexOf('yes') >= 0 && window.petalBurst) window.petalBurst();
     }).catch(function () {
       text('formError', 'Sorry, your reply could not be saved. Please try again in a moment.');
       $('formError').hidden = false;

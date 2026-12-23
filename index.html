@@ -9,11 +9,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
 </head>
-<body>
-  <main class="paper">
+<body class="sealed">
 
-    <header class="hero">
+  <!-- The envelope guests open first -->
+  <div class="cover" id="cover">
+    <svg class="cover-spray" id="coverSpray" viewBox="0 0 640 300" aria-hidden="true"></svg>
+    <p class="label cover-label">You&rsquo;re invited</p>
+    <button class="envelope" id="envelope" type="button" aria-label="Open your invitation">
+      <span class="env-back"></span>
+      <span class="env-letter">
+        <span class="env-letter-names" id="coverNames"></span>
+        <span class="env-letter-date" id="coverDate"></span>
+      </span>
+      <span class="env-pocket"></span>
+      <span class="env-flap"><span></span></span>
+      <span class="env-seal" id="seal"></span>
+    </button>
+    <p class="cover-to" id="coverTo">&nbsp;</p>
+    <p class="cover-hint">Tap the seal to open</p>
+  </div>
+
+  <header class="bar">
+    <a class="bar-mark" href="#invitation" id="barMark"></a>
+    <a class="bar-cta" href="#rsvp">Reply</a>
+  </header>
+  <nav class="dots" id="dots" aria-label="Sections"></nav>
+
+  <main>
+    <section class="panel hero" id="invitation" data-title="Invitation">
       <svg class="spray spray-top" id="sprayTop" viewBox="0 0 640 300" aria-hidden="true"></svg>
       <p class="label" id="intro"></p>
       <h1 class="names">
@@ -23,92 +48,122 @@
       </h1>
       <p class="request" id="request"></p>
       <p class="guest" id="guestLine" hidden></p>
-    </header>
-
-    <section class="details" aria-label="Wedding details">
-      <div class="detail">
-        <h2 class="label">When</h2>
-        <p class="big" id="date"></p>
-        <p id="time"></p>
-      </div>
-      <div class="rule" aria-hidden="true"></div>
-      <div class="detail">
-        <h2 class="label">Where</h2>
-        <p class="big" id="venue"></p>
-        <p id="address"></p>
-        <p><a id="map" hidden target="_blank" rel="noopener">View map</a></p>
-      </div>
-      <div class="rule" aria-hidden="true"></div>
-      <div class="detail">
-        <h2 class="label">What</h2>
-        <p class="big" id="after"></p>
-        <p id="afterNote"></p>
-      </div>
+      <p class="hero-date label" id="heroDate"></p>
+      <a class="scroll-pill" href="#day">Scroll <span aria-hidden="true">&#8964;</span></a>
     </section>
 
-    <section class="getting-there" id="parkingBlock" hidden>
-      <h2 class="label">Getting there</h2>
-      <p id="parking"></p>
-    </section>
-
-    <svg class="sprig-divider" id="sprigMid" viewBox="0 0 320 70" aria-hidden="true"></svg>
-
-    <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
-      <h2 class="title" id="rsvpTitle">Kindly reply</h2>
-      <p class="sub" id="rsvpBy"></p>
-
-      <p class="state" id="stateLoading">Finding your invitation&hellip;</p>
-      <p class="state" id="stateNoLink" hidden>To reply, please open the personal link in your invitation email.</p>
-      <p class="state" id="stateError" hidden></p>
-
-      <form id="form" hidden novalidate>
-        <div class="people" id="people" hidden></div>
-
-        <fieldset class="choices" id="choices">
-          <legend class="visually-hidden">Will you attend?</legend>
-          <label class="choice">
-            <input type="radio" name="attending" value="yes">
-            <span><strong>Joyfully accept</strong><em>We'll be there</em></span>
-          </label>
-          <label class="choice">
-            <input type="radio" name="attending" value="no">
-            <span><strong>Regretfully decline</strong><em>Celebrating from afar</em></span>
-          </label>
-        </fieldset>
-
-        <div class="field" id="kidsField" hidden>
-          <label for="kids">Children coming with you</label>
-          <select id="kids" name="kids"></select>
+    <section class="panel split" id="day" data-title="The day">
+      <div class="split-text">
+        <h2 class="headline reveal">A relaxed <em>afternoon.</em></h2>
+        <p class="lede reveal" id="afterNote"></p>
+        <div class="cards">
+          <button type="button" class="card reveal" id="calendarCard">
+            <span class="label">When</span>
+            <span class="big" id="date"></span>
+            <span id="time"></span>
+            <span class="card-action">Add to calendar</span>
+          </button>
+          <a class="card reveal" id="map" target="_blank" rel="noopener">
+            <span class="label">Where</span>
+            <span class="big" id="venue"></span>
+            <span id="address"></span>
+            <span class="card-action">Open map</span>
+          </a>
+          <div class="card reveal">
+            <span class="label">What</span>
+            <span class="big" id="after"></span>
+            <span class="countdown" id="countdown"></span>
+          </div>
         </div>
+      </div>
+      <figure class="arch reveal"><img id="dayPhoto" alt="" loading="lazy"></figure>
+    </section>
 
-        <div class="field">
-          <label for="notes">Notes <span class="optional">optional</span></label>
-          <textarea id="notes" name="notes" rows="4" maxlength="1000"
-            placeholder="Dietary needs, a song request, or a few words for us"></textarea>
-        </div>
+    <section class="panel" id="photos" data-title="Photos" hidden>
+      <h2 class="headline reveal" id="photosTitle"></h2>
+      <div class="gallery" id="gallery"></div>
+      <p class="hint reveal">Tap a photo to see it larger</p>
+    </section>
 
-        <p class="form-error" id="formError" role="alert" hidden></p>
-        <button type="submit" class="send" id="send">Send reply</button>
-      </form>
-
-      <div class="thanks" id="thanks" hidden>
-        <p class="thanks-title" id="thanksTitle"></p>
-        <p id="thanksBody"></p>
-        <button type="button" class="link" id="change">Change my reply</button>
+    <section class="panel split flip" id="getting-there" data-title="Getting there">
+      <figure class="arch reveal"><img id="therePhoto" alt="" loading="lazy"></figure>
+      <div class="split-text">
+        <h2 class="headline reveal">Getting <em>there.</em></h2>
+        <p class="lede reveal" id="parking"></p>
+        <p class="actions reveal">
+          <a class="button" id="mapButton" target="_blank" rel="noopener">Open in Maps</a>
+          <a class="button ghost" id="uberButton" target="_blank" rel="noopener">Ride with Uber</a>
+        </p>
       </div>
     </section>
 
-    <footer class="foot">
-      <svg class="spray spray-foot" id="sprayFoot" viewBox="0 0 640 220" aria-hidden="true"></svg>
-      <p class="foot-line" id="footer"></p>
-      <p class="monogram" id="monogram"></p>
-    </footer>
+    <section class="panel rsvp-panel" id="rsvp" data-title="Reply">
+      <svg class="sprig-divider" id="sprigMid" viewBox="0 0 320 70" aria-hidden="true"></svg>
+      <div class="rsvp">
+        <h2 class="headline reveal" id="rsvpTitle">Kindly <em>reply.</em></h2>
+        <p class="sub" id="rsvpBy"></p>
+
+        <p class="state" id="stateLoading">Finding your invitation&hellip;</p>
+        <p class="state" id="stateNoLink" hidden>To reply, please open the personal link in your invitation email.</p>
+        <p class="state" id="stateError" hidden></p>
+
+        <form id="form" hidden novalidate>
+          <div class="people" id="people" hidden></div>
+
+          <fieldset class="choices" id="choices">
+            <legend class="visually-hidden">Will you attend?</legend>
+            <label class="choice">
+              <input type="radio" name="attending" value="yes">
+              <span><strong>Joyfully accept</strong><em>We'll be there</em></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="attending" value="no">
+              <span><strong>Regretfully decline</strong><em>Celebrating from afar</em></span>
+            </label>
+          </fieldset>
+
+          <div class="field" id="kidsField" hidden>
+            <label for="kids">Children coming with you</label>
+            <select id="kids" name="kids"></select>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes <span class="optional">optional</span></label>
+            <textarea id="notes" name="notes" rows="4" maxlength="1000"
+              placeholder="Dietary needs, a song request, or a few words for us"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button type="submit" class="send" id="send">Send reply</button>
+        </form>
+
+        <div class="thanks" id="thanks" hidden>
+          <p class="thanks-title" id="thanksTitle"></p>
+          <p id="thanksBody"></p>
+          <button type="button" class="link" id="change">Change my reply</button>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <svg class="spray spray-foot" id="sprayFoot" viewBox="0 0 640 220" aria-hidden="true"></svg>
+        <p class="foot-line" id="footer"></p>
+        <p class="monogram" id="monogram"></p>
+      </footer>
+    </section>
   </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+    <figure><img id="lbImage" alt=""><figcaption id="lbCaption"></figcaption></figure>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  </div>
 
   <p class="preview-note" id="previewNote" hidden>Preview with a sample guest. Replies are not saved.</p>
 
   <script src="config.js"></script>
   <script src="flowers.js"></script>
   <script src="app.js"></script>
+  <script src="extras.js"></script>
 </body>
 </html>
